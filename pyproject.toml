@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kzp-lab06"
+# Єдине місце, де задається версія. Пакет читає її через importlib.metadata.
+version = "1.6.0"
+description = "Звіт фонотеки з CSV (КЗП, ЛР6, варіант 13)"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "Максимович М.М." }]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.8",
+    "build>=1.2",
+]
+
+[project.scripts]
+kzp-lab06 = "kzp_lab06.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+exclude = ["build", "dist", ".venv", ".venv-*"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "UP"]
